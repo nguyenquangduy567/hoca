@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bể cá sống động</title>
+<style>
+  body {
+    margin: 0;
+    background: #a0e7ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .tank {
+    width: 600px;
+    height: 400px;
+    border: 5px solid #0080ff;
+    border-radius: 20px;
+    background: linear-gradient(to bottom, #c2f0ff, #80dfff);
+    position: relative;
+    overflow: hidden;
+  }
+  .fish {
+    width: 60px;
+    height: 30px;
+    background: orange;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    animation: swim 8s linear infinite alternate;
+  }
+
+  .fish::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: orange;
+    border-radius: 50%;
+    left: -15px;
+    top: 5px;
+    transform: rotate(45deg);
+  }
+
+  .fish::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: orange;
+    border-radius: 50%;
+    right: -10px;
+    top: 5px;
+    transform: rotate(-45deg);
+  }
+
+  @keyframes swim {
+    0% { left: 0; transform: translateY(-50%) scaleX(1); }
+    50% { left: 80%; transform: translateY(-50%) scaleX(1); }
+    51% { transform: translateY(-50%) scaleX(-1); }
+    100% { left: 0; transform: translateY(-50%) scaleX(-1); }
+  }
+  .bubble {
+    position: absolute;
+    bottom: 0;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: rise 4s linear infinite;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-400px) scale(0.5); opacity: 0; }
+  }
+  .plant {
+    position: absolute;
+    bottom: 0;
+    width: 20px;
+    height: 80px;
+    background: green;
+    border-radius: 10px;
+    animation: sway 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes sway {
+    0% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+    100% { transform: rotate(-5deg); }
+  }
+  .plant:nth-child(1) { left: 50px; height: 60px; }
+  .plant:nth-child(2) { left: 150px; height: 80px; }
+  .plant:nth-child(3) { left: 250px; height: 70px; }
+  .plant:nth-child(4) { left: 400px; height: 90px; }
+  .plant:nth-child(5) { left: 500px; height: 75px; }
+</style>
+</head>
+<body>
+<div class="tank">
+  <div class="fish"></div>
+  <div class="plant"></div>
+  <div class="plant"></div>
+  <div class="plant"></div>
+  <div class="plant"></div>
+  <div class="plant"></div>
+  <div class="bubble" style="left:60px; animation-duration:3s;"></div>
+  <div class="bubble" style="left:120px; animation-duration:4s;"></div>
+  <div class="bubble" style="left:200px; animation-duration:5s;"></div>
+  <div class="bubble" style="left:300px; animation-duration:3.5s;"></div>
+  <div class="bubble" style="left:450px; animation-duration:4.5s;"></div>
+</div>
+</body>
+</html>
